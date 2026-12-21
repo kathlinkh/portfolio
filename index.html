@@ -310,63 +310,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .site-dot-spotlight.is-active {
       opacity: 1;
     }
-    .bg-ambient-orbs {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .ambient-orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(130px);
-      opacity: 0.09;
-      will-change: transform;
-    }
-    .ambient-orb-emerald {
-      width: 460px;
-      height: 460px;
-      top: -120px;
-      left: -80px;
-      background: #34D399;
-      animation: orb-drift-a 18s ease-in-out infinite alternate;
-    }
-    .ambient-orb-sky {
-      width: 520px;
-      height: 520px;
-      top: 18%;
-      right: -140px;
-      background: #38BDF8;
-      animation: orb-drift-b 22s ease-in-out infinite alternate;
-    }
-    .ambient-orb-violet {
-      width: 480px;
-      height: 480px;
-      bottom: 8%;
-      left: -120px;
-      background: #A78BFA;
-      animation: orb-drift-b 24s ease-in-out infinite alternate-reverse;
-    }
-    .ambient-orb-rose {
-      width: 420px;
-      height: 420px;
-      bottom: -120px;
-      right: 12%;
-      background: #FB7185;
-      animation: orb-drift-a 20s ease-in-out infinite alternate-reverse;
-    }
-    @keyframes orb-drift-a {
-      0% { transform: translate(0px, 0px) scale(1); }
-      100% { transform: translate(36px, 28px) scale(1.06); }
-    }
-    @keyframes orb-drift-b {
-      0% { transform: translate(0px, 0px) scale(1); }
-      100% { transform: translate(-32px, 24px) scale(1.05); }
-    }
-    html.light-theme .ambient-orb {
-      opacity: 0.11;
-    }
     .scroll-progress-colorful {
       background: linear-gradient(90deg, #34D399, #38BDF8, #A78BFA, #FB7185, #34D399);
       background-size: 300% 100%;
@@ -435,19 +378,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .scroll-progress-colorful { animation: none; }
       .group:hover .connexus-bar { animation: none; }
       .site-dot-spotlight { display: none; }
-      .ambient-orb { animation: none; }
     }
   </style>
 </head>
 <body class="min-h-[1024px] flex flex-col bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
-  <!-- Subtle Colorful Blurred Ambient Background Orbs -->
-  <div class="bg-ambient-orbs" aria-hidden="true">
-    <div class="ambient-orb ambient-orb-emerald"></div>
-    <div class="ambient-orb ambient-orb-sky"></div>
-    <div class="ambient-orb ambient-orb-violet"></div>
-    <div class="ambient-orb ambient-orb-rose"></div>
-  </div>
-
   <!-- Subtle Cursor-Following Background Dot Grid -->
   <div class="site-dot-grid" aria-hidden="true"></div>
   <div id="site-dot-spotlight" class="site-dot-spotlight" aria-hidden="true"></div>
@@ -464,15 +398,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Floating Glassmorphic Pill Navigation (Top at rest, hides on scroll) -->
   <header id="top-nav-header" class="fixed top-3.5 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none transition-all duration-300 ease-out">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
-      <a href="index.html" class="pointer-events-auto floating-pill-nav h-10 px-3.5 rounded-full inline-flex items-center gap-2 font-mono text-mono-md text-on-surface hover:border-surface-bright transition shrink-0">
+      <a href="PortfolioMain.html" class="pointer-events-auto floating-pill-nav h-10 px-3.5 rounded-full inline-flex items-center gap-2 font-mono text-mono-md text-on-surface hover:border-surface-bright transition shrink-0">
         <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
         <span data-design-text-token="mono-md">KATE KHACHATUROVA</span>
       </a>
 
       <nav aria-label="Portfolio navigation" class="pointer-events-auto floating-bottom-dock rounded-full p-1.5 flex items-center gap-1 max-w-[calc(100vw-24px)] overflow-x-auto">
-        <a href="index.html" aria-current="page" class="px-3.5 py-2 rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors whitespace-nowrap shrink-0">Home</a>
+        <a href="PortfolioMain.html" aria-current="page" class="px-3.5 py-2 rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors whitespace-nowrap shrink-0">Home</a>
         <a href="../case-connexus/ConnexusCaseStudy.html" class="px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Works</a>
-        <a href="about.html" class="px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">About</a>
+        <a href="../about/About.html" class="px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">About</a>
         <a href="#contacts" class="px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Contact</a>
 
         <span class="w-px h-5 bg-outline-variant mx-1 shrink-0" aria-hidden="true"></span>
@@ -519,10 +453,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </a>
           </div>
 
-          <p class="font-mono text-label-sm text-on-surface-variant flex items-center gap-2 pt-1" data-design-text-token="label-sm">
-            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">location_on</span>
-            <span>Based in Ukraine (EET) · Remote EU / B2B Contractor</span>
-          </p>
+          <!-- 4-Column Hairline Metadata Table -->
+          
         </div>
       </section>
 
@@ -906,7 +838,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <div class="pt-4 border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
-              <a href="about.html" class="inline-flex items-center gap-2 font-mono text-label-sm text-on-surface hover:text-primary-container transition-colors" data-design-text-token="label-sm">
+              <a href="../about/About.html" class="inline-flex items-center gap-2 font-mono text-label-sm text-on-surface hover:text-primary-container transition-colors" data-design-text-token="label-sm">
                 <span>READ FULL ABOUT</span>
                 <span>→</span>
               </a>
@@ -1019,7 +951,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-mono text-label-sm text-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">© 2026 KATERYNA KHACHATUROVA</span>
           <nav aria-label="Footer links" class="flex flex-wrap items-center gap-6">
             <a href="../case-connexus/ConnexusCaseStudy.html" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">Works</a>
-            <a href="about.html" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">About</a>
+            <a href="../about/About.html" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">About</a>
             <a href="https://www.behance.net/kotee2348f3f" target="_blank" rel="noopener" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">Behance</a>
             <a href="https://www.linkedin.com/in/kateryna-khachaturova-b497341b9/" target="_blank" rel="noopener" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">LinkedIn</a>
             <a href="https://t.me/kathlinkh" target="_blank" rel="noopener" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">Telegram</a>
@@ -1032,9 +964,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Floating Bottom-Center Dock Navigation (appears on scroll, matches top menu) -->
   <nav id="bottom-dock-nav" aria-label="Floating bottom navigation" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 floating-bottom-dock rounded-full p-1.5 flex items-center gap-1 opacity-0 translate-y-6 pointer-events-none transition-all duration-300 ease-out max-w-[calc(100vw-24px)] overflow-x-auto">
-    <a href="index.html" aria-current="page" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors whitespace-nowrap shrink-0">Home</a>
+    <a href="PortfolioMain.html" aria-current="page" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors whitespace-nowrap shrink-0">Home</a>
     <a href="../case-connexus/ConnexusCaseStudy.html" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Works</a>
-    <a href="about.html" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">About</a>
+    <a href="../about/About.html" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">About</a>
     <a href="#contacts" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Contact</a>
 
     <span class="w-px h-5 bg-outline-variant mx-1 shrink-0" aria-hidden="true"></span>
