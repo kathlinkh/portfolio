@@ -177,6 +177,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       filter: blur(18px);
       transform: translateY(24px) scale(0.985);
     }
+    @media (max-width: 767px) {
+      .scroll-blur-item,
+      .scroll-blur-item.is-blurred {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    }
     .floating-pill-nav {
       background: rgba(18, 18, 18, 0.78);
       backdrop-filter: blur(16px) saturate(160%);
@@ -395,15 +403,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div id="scroll-progress" class="h-full scroll-progress-colorful transition-all duration-75" style="width: 0%"></div>
   </div>
 
-  <!-- Floating Glassmorphic Pill Navigation (Top at rest, hides on scroll) -->
-  <header id="top-nav-header" class="fixed top-3.5 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none transition-all duration-300 ease-out">
+  <!-- Floating Glassmorphic Pill Navigation (Top at rest on desktop; always visible with theme toggle on mobile) -->
+  <header id="top-nav-header" class="fixed top-3 md:top-3.5 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none transition-all duration-300 ease-out">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
-      <a href="index.html" class="pointer-events-auto floating-pill-nav h-10 px-3.5 rounded-full inline-flex items-center gap-2 font-mono text-mono-md text-on-surface hover:border-surface-bright transition shrink-0">
+      <a href="index.html" class="pointer-events-auto floating-pill-nav h-9 px-3 md:h-10 md:px-3.5 rounded-full inline-flex items-center gap-2 font-mono text-mono-md text-on-surface hover:border-surface-bright transition shrink-0">
         <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
         <span data-design-text-token="mono-md">KATE KHACHATUROVA</span>
       </a>
 
-      <nav aria-label="Portfolio navigation" class="pointer-events-auto floating-bottom-dock rounded-full p-1.5 flex items-center gap-1 max-w-[calc(100vw-24px)] overflow-x-auto">
+      <!-- Mobile-only top theme toggle -->
+      <button type="button" data-theme-toggle aria-label="Toggle light and dark theme" class="md:hidden pointer-events-auto floating-pill-nav w-9 h-9 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors shrink-0">
+        <span class="material-symbols-outlined text-[18px] theme-toggle-icon" aria-hidden="true">light_mode</span>
+      </button>
+
+      <!-- Desktop top nav pill -->
+      <nav aria-label="Portfolio navigation" class="hidden md:flex pointer-events-auto floating-bottom-dock rounded-full p-1.5 items-center gap-1 max-w-[calc(100vw-24px)] overflow-x-auto">
         <a href="index.html" aria-current="page" class="px-3.5 py-2 rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors whitespace-nowrap shrink-0">Home</a>
         <a href="../case-connexus/ConnexusCaseStudy.html" class="px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Works</a>
         <a href="about.html" class="px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">About</a>
@@ -420,24 +434,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Central Framed Editorial Column with Vertical Side Rails -->
   <div class="relative z-[1] flex-1 max-w-6xl w-full mx-auto px-3 sm:px-0">
-    <main class="editorial-shell w-full pt-28 pb-20">
+    <main class="editorial-shell w-full pt-20 md:pt-28 pb-24 md:pb-20">
 
       <!-- ================================================================= -->
       <!-- HERO SECTION                                                      -->
       <!-- ================================================================= -->
-      <section id="overview" class="px-4 sm:px-10 pb-16 space-y-10">
-        <div class="space-y-6">
-          <div class="flex flex-wrap items-center gap-2.5 font-mono text-label-sm uppercase text-on-surface-variant">
+      <section id="overview" class="px-4 sm:px-10 pb-12 md:pb-16 space-y-6 md:space-y-10">
+        <div class="space-y-4 md:space-y-6">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 font-mono text-label-sm uppercase text-on-surface-variant">
             <span>PRODUCT &amp; UI/UX DESIGNER</span>
             <span>/</span>
             <span class="text-on-surface font-semibold tabular-nums">8 YEARS</span>
-            <span class="inline-flex items-center gap-1.5 ml-1 px-2.5 py-0.5 rounded-full bg-tertiary-container border border-tertiary text-on-tertiary-container font-mono text-label-sm">
+            <span class="inline-flex items-center gap-1.5 sm:ml-1 px-2.5 py-0.5 rounded-full bg-tertiary-container border border-tertiary text-on-tertiary-container font-mono text-label-sm">
               <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
               OPEN TO SENIOR ROLES
             </span>
           </div>
 
-          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface">Designing Complex Systems<br class="hidden sm:inline"> with Speed &amp; <span class="inline-block min-w-[9.5ch] min-h-[1.15em] align-bottom whitespace-nowrap"><span id="hero-dynamic-word">Clarity</span><span id="hero-caret" class="typing-caret" aria-hidden="true"></span></span></h1>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">Designing Complex Systems<br class="hidden md:inline"> with Speed &amp; <span class="block md:inline-block md:min-w-[9.5ch] min-h-[1.15em] align-bottom whitespace-nowrap"><span id="hero-dynamic-word">Clarity</span><span id="hero-caret" class="typing-caret" aria-hidden="true"></span></span></h1>
 
           <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">Hi, I’m Kateryna Khachaturova, a Product Designer &amp; Design Engineer with 8+ years of working with complex B2B &amp; B2C SaaS, dashboards and mobile apps.</p>
 
@@ -956,7 +970,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Minimalist Footer inside Framed Column -->
-      <footer class="rail-divider px-4 sm:px-10 pt-8 pb-20">
+      <footer class="rail-divider px-4 sm:px-10 pt-8 pb-10 md:pb-20">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <span class="font-mono text-label-sm text-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">© 2026 KATERYNA KHACHATUROVA</span>
           <nav aria-label="Footer links" class="flex flex-wrap items-center gap-6">
@@ -972,16 +986,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
   </div>
 
-  <!-- Floating Bottom-Center Dock Navigation (appears on scroll, matches top menu) -->
-  <nav id="bottom-dock-nav" aria-label="Floating bottom navigation" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 floating-bottom-dock rounded-full p-1.5 flex items-center gap-1 opacity-0 translate-y-6 pointer-events-none transition-all duration-300 ease-out max-w-[calc(100vw-24px)] overflow-x-auto">
+  <!-- Floating Bottom-Center Dock Navigation (always visible on mobile; appears on scroll on desktop) -->
+  <nav id="bottom-dock-nav" aria-label="Floating bottom navigation" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 floating-bottom-dock rounded-full p-1.5 flex items-center gap-1 opacity-100 translate-y-0 pointer-events-auto md:opacity-0 md:translate-y-6 md:pointer-events-none transition-all duration-300 ease-out max-w-[calc(100vw-24px)] overflow-x-auto">
     <a href="index.html" aria-current="page" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors whitespace-nowrap shrink-0">Home</a>
     <a href="../case-connexus/ConnexusCaseStudy.html" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Works</a>
     <a href="about.html" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">About</a>
     <a href="#contacts" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Contact</a>
 
-    <span class="w-px h-5 bg-outline-variant mx-1 shrink-0" aria-hidden="true"></span>
+    <span class="hidden md:inline-block w-px h-5 bg-outline-variant mx-1 shrink-0" aria-hidden="true"></span>
 
-    <button type="button" data-theme-toggle aria-label="Toggle light and dark theme" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors shrink-0">
+    <button type="button" data-theme-toggle aria-label="Toggle light and dark theme" class="hidden md:inline-flex w-9 h-9 rounded-full items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors shrink-0">
       <span class="material-symbols-outlined text-[18px] theme-toggle-icon" aria-hidden="true">light_mode</span>
     </button>
   </nav>
@@ -998,9 +1012,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
         if (progressBar) progressBar.style.width = pct + '%';
 
+        const isMobile = window.innerWidth < 768;
         const isScrolled = scrollTop > 120;
         if (topHeader && bottomDock) {
-          if (isScrolled) {
+          if (isMobile) {
+            topHeader.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            bottomDock.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+            bottomDock.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          } else if (isScrolled) {
             topHeader.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
             bottomDock.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
             bottomDock.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
@@ -1013,6 +1032,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       };
 
       window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
       updateScrollUI();
     })();
 
