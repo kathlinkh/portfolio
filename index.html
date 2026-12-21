@@ -225,6 +225,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .case-card:hover::before {
       opacity: 1;
     }
+    .cta-primary-glow {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .cta-primary-glow::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(120deg, #34D399, #38BDF8, #A78BFA, #FB7185, #34D399);
+      background-size: 300% 300%;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: -1;
+      animation: floating-border-colors 5s ease infinite;
+    }
+    .cta-primary-glow:hover::before {
+      opacity: 1;
+    }
+    .cta-primary-glow:hover {
+      color: #0A0A0A !important;
+    }
+    .cta-secondary-glow {
+      position: relative;
+    }
+    .cta-secondary-glow::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(120deg, #34D399, #38BDF8, #A78BFA, #FB7185, #34D399);
+      background-size: 300% 300%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 2;
+      animation: floating-border-colors 5s ease infinite;
+    }
+    .cta-secondary-glow:hover::before {
+      opacity: 1;
+    }
     @keyframes floating-border-colors {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -263,6 +309,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .site-dot-spotlight.is-active {
       opacity: 1;
+    }
+    .bg-ambient-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(130px);
+      opacity: 0.09;
+      will-change: transform;
+    }
+    .ambient-orb-emerald {
+      width: 460px;
+      height: 460px;
+      top: -120px;
+      left: -80px;
+      background: #34D399;
+      animation: orb-drift-a 18s ease-in-out infinite alternate;
+    }
+    .ambient-orb-sky {
+      width: 520px;
+      height: 520px;
+      top: 18%;
+      right: -140px;
+      background: #38BDF8;
+      animation: orb-drift-b 22s ease-in-out infinite alternate;
+    }
+    .ambient-orb-violet {
+      width: 480px;
+      height: 480px;
+      bottom: 8%;
+      left: -120px;
+      background: #A78BFA;
+      animation: orb-drift-b 24s ease-in-out infinite alternate-reverse;
+    }
+    .ambient-orb-rose {
+      width: 420px;
+      height: 420px;
+      bottom: -120px;
+      right: 12%;
+      background: #FB7185;
+      animation: orb-drift-a 20s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes orb-drift-a {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(36px, 28px) scale(1.06); }
+    }
+    @keyframes orb-drift-b {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(-32px, 24px) scale(1.05); }
+    }
+    html.light-theme .ambient-orb {
+      opacity: 0.11;
     }
     .scroll-progress-colorful {
       background: linear-gradient(90deg, #34D399, #38BDF8, #A78BFA, #FB7185, #34D399);
@@ -332,10 +435,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .scroll-progress-colorful { animation: none; }
       .group:hover .connexus-bar { animation: none; }
       .site-dot-spotlight { display: none; }
+      .ambient-orb { animation: none; }
     }
   </style>
 </head>
 <body class="min-h-[1024px] flex flex-col bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Subtle Colorful Blurred Ambient Background Orbs -->
+  <div class="bg-ambient-orbs" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-emerald"></div>
+    <div class="ambient-orb ambient-orb-sky"></div>
+    <div class="ambient-orb ambient-orb-violet"></div>
+    <div class="ambient-orb ambient-orb-rose"></div>
+  </div>
+
   <!-- Subtle Cursor-Following Background Dot Grid -->
   <div class="site-dot-grid" aria-hidden="true"></div>
   <div id="site-dot-spotlight" class="site-dot-spotlight" aria-hidden="true"></div>
@@ -361,13 +473,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="PortfolioMain.html" aria-current="page" class="px-3.5 py-2 rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors whitespace-nowrap shrink-0">Home</a>
         <a href="../case-connexus/ConnexusCaseStudy.html" class="px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Works</a>
         <a href="../about/About.html" class="px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">About</a>
+        <a href="#contacts" class="px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Contact</a>
 
         <span class="w-px h-5 bg-outline-variant mx-1 shrink-0" aria-hidden="true"></span>
-
-        <a href="#contacts" class="dock-cta-pill h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 font-label text-label-lg whitespace-nowrap transition-colors shrink-0">
-          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">near_me</span>
-          <span>Contact</span>
-        </a>
 
         <button type="button" data-theme-toggle aria-label="Toggle light and dark theme" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors shrink-0">
           <span class="material-symbols-outlined text-[18px] theme-toggle-icon" aria-hidden="true">light_mode</span>
@@ -386,8 +494,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section id="overview" class="px-4 sm:px-10 pb-16 space-y-10">
         <div class="space-y-6">
           <div class="flex flex-wrap items-center gap-2.5 font-mono text-label-sm uppercase text-on-surface-variant">
-            <span><br></span>
-            
             <span>PRODUCT &amp; UI/UX DESIGNER</span>
             <span>/</span>
             <span class="text-on-surface font-semibold tabular-nums">8 YEARS</span>
@@ -397,23 +503,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
           </div>
 
-          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">Kate: Designing Complex Systems with Speed &amp; <span class="inline-block whitespace-nowrap"><span id="hero-dynamic-word">Clarity</span><span id="hero-caret" class="typing-caret" aria-hidden="true"></span></span></h1>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface">Designing Complex Systems<br class="hidden sm:inline"> with Speed &amp; <span class="inline-block whitespace-nowrap"><span id="hero-dynamic-word">Clarity</span><span id="hero-caret" class="typing-caret" aria-hidden="true"></span></span></h1>
 
           <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">Hi, I’m Kateryna Khachaturova, a Product Designer &amp; Design Engineer with 8+ years of working with complex B2B &amp; B2C SaaS, dashboards and mobile apps.</p>
 
           <div class="flex flex-wrap items-center gap-gutter-md">
-            <a href="../case-connexus/ConnexusCaseStudy.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-mono text-label-sm hover:bg-primary-container transition-colors duration-state-change">
-              <span data-design-text-token="label-sm">EMAIL ME</span>
-              <span>→</span>
+            <a href="mailto:kathlin.kh@gmail.com" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="cta-primary-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-mono text-label-sm font-semibold transition-[transform,color] duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-sm">Get in Touch</span>
             </a>
 
-            <a href="#contacts" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-mono text-label-sm font-medium hover:border-primary transition-colors duration-state-change">
-              <span data-design-text-token="label-sm">CONTACT KATE</span>
+            <a href="#works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="cta-secondary-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-mono text-label-sm font-medium transition-[transform,background-color,border-color] duration-surface-enter ease-surface-enter hover:-translate-y-0.5 hover:bg-surface-container hover:border-transparent">
+              <span data-design-text-token="label-sm">See my work</span>
+              <span aria-hidden="true">↓</span>
             </a>
           </div>
 
-          <!-- 4-Column Hairline Metadata Table -->
-          
+          <p class="font-mono text-label-sm text-on-surface-variant flex items-center gap-2 pt-1" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">location_on</span>
+            <span>Based in Ukraine (EET) · Remote EU / B2B Contractor</span>
+          </p>
         </div>
       </section>
 
@@ -781,7 +890,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- ================================================================= -->
       <section id="experience" class="rail-divider scroll-mt-16 px-4 sm:px-10 py-16 space-y-8">
         <div class="flex items-baseline justify-between gap-gutter-md">
-          <h2 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">Started in newsrooms. Stayed for the layout.</h2>
+          <h2 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">8+ years building products that ship.</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
@@ -814,9 +923,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-[18px]">brush</span>
                 </span>
                 <div class="flex-1 min-w-0 space-y-1.5">
-                  <div class="flex items-center gap-3">
-                    <h3 class="font-headline text-headline-md text-on-surface shrink-0" data-design-text-token="headline-md">UI/UX &amp; Product Designer</h3>
-                    <div class="flex-1 h-px bg-outline-variant" aria-hidden="true"></div>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">UI/UX &amp; Product Designer</h3>
+                    <div class="hidden sm:block flex-1 h-px bg-outline-variant" aria-hidden="true"></div>
                     <span class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">APR 2023 – OCT 2026</span>
                   </div>
                   <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Computools · Remote</p>
@@ -830,9 +939,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-[18px]">layers</span>
                 </span>
                 <div class="flex-1 min-w-0 space-y-1.5">
-                  <div class="flex items-center gap-3">
-                    <h3 class="font-headline text-headline-md text-on-surface shrink-0" data-design-text-token="headline-md">UI/UX Designer</h3>
-                    <div class="flex-1 h-px bg-outline-variant" aria-hidden="true"></div>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">UI/UX Designer</h3>
+                    <div class="hidden sm:block flex-1 h-px bg-outline-variant" aria-hidden="true"></div>
                     <span class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">OCT 2021 – APR 2023</span>
                   </div>
                   <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">UI Jedi · Remote</p>
@@ -846,9 +955,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-[18px]">school</span>
                 </span>
                 <div class="flex-1 min-w-0 space-y-1.5">
-                  <div class="flex items-center gap-3">
-                    <h3 class="font-headline text-headline-md text-on-surface shrink-0" data-design-text-token="headline-md">Web Design Mentor</h3>
-                    <div class="flex-1 h-px bg-outline-variant" aria-hidden="true"></div>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Web Design Mentor</h3>
+                    <div class="hidden sm:block flex-1 h-px bg-outline-variant" aria-hidden="true"></div>
                     <span class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">2021 – 2023</span>
                   </div>
                   <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">IT Hillel · Kyiv, Ukraine</p>
@@ -864,8 +973,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 06 / CONTACTS — DIRECT CHANNELS                                   -->
       <!-- ================================================================= -->
       <section id="contacts" class="rail-divider scroll-mt-16 px-4 sm:px-10 py-16 space-y-8">
-        <div class="space-y-2 max-w-2xl">
-          <h2 class="font-headline text-headline-lg text-on-surface">Looking for a Senior Product Designer?</h2>
+        <div class="space-y-3 max-w-3xl">
+          <h2 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">Looking for a Senior Product Designer?</h2>
           <p class="font-body text-body-md text-on-surface-variant">Open to full-time product design roles, design systems leadership, and complex B2B/AI teams.</p>
         </div>
 
@@ -926,13 +1035,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <a href="PortfolioMain.html" aria-current="page" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors whitespace-nowrap shrink-0">Home</a>
     <a href="../case-connexus/ConnexusCaseStudy.html" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Works</a>
     <a href="../about/About.html" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">About</a>
+    <a href="#contacts" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Contact</a>
 
     <span class="w-px h-5 bg-outline-variant mx-1 shrink-0" aria-hidden="true"></span>
-
-    <a href="#contacts" class="dock-cta-pill h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 font-label text-label-lg whitespace-nowrap transition-colors shrink-0">
-      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">near_me</span>
-      <span>Contact</span>
-    </a>
 
     <button type="button" data-theme-toggle aria-label="Toggle light and dark theme" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors shrink-0">
       <span class="material-symbols-outlined text-[18px] theme-toggle-icon" aria-hidden="true">light_mode</span>
