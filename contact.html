@@ -1,0 +1,655 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Kate Khachaturova | Senior Product Designer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F5F5F5',
+        'on-primary': '#0A0A0A',
+        'primary-container': '#E4E4E7',
+        'on-primary-container': '#0A0A0A',
+        'secondary': '#9A9A9A',
+        'on-secondary': '#0A0A0A',
+        'secondary-container': '#161616',
+        'on-secondary-container': '#F5F5F5',
+        'tertiary': '#34D399',
+        'on-tertiary': '#022C22',
+        'tertiary-container': '#064E3B',
+        'on-tertiary-container': '#A7F3D0',
+        'error': '#FB7185',
+        'on-error': '#4C0519',
+        'error-container': '#881337',
+        'on-error-container': '#FFE4E6',
+        'background': '#0A0A0A',
+        'on-background': '#F5F5F5',
+        'surface': '#0A0A0A',
+        'surface-dim': '#0A0A0A',
+        'surface-bright': '#2A2A2A',
+        'surface-container-lowest': '#0A0A0A',
+        'surface-container-low': '#111111',
+        'surface-container': '#161616',
+        'surface-container-high': '#1E1E1E',
+        'surface-container-highest': '#2A2A2A',
+        'on-surface': '#F5F5F5',
+        'surface-variant': '#161616',
+        'on-surface-variant': '#9A9A9A',
+        'outline': '#6E6E6E',
+        'outline-variant': '#222222',
+        'inverse-surface': '#F5F5F5',
+        'inverse-on-surface': '#0A0A0A',
+        'inverse-primary': '#0A0A0A',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Sans"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['50px', { lineHeight: '54px', letterSpacing: '-1.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-1.08px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .editorial-shell {
+      position: relative;
+      border-left: 1px solid #222222;
+      border-right: 1px solid #222222;
+    }
+    .rail-divider {
+      position: relative;
+      border-top: 1px solid #222222;
+    }
+    .rail-divider::before,
+    .rail-divider::after {
+      content: '+';
+      position: absolute;
+      top: -10px;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      line-height: 1;
+      color: #525252;
+      background-color: #0A0A0A;
+      user-select: none;
+      pointer-events: none;
+    }
+    .rail-divider::before { left: -9.5px; }
+    .rail-divider::after { right: -9.5px; }
+    .viewport-blur-top,
+    .viewport-blur-bottom {
+      display: none !important;
+    }
+    .scroll-blur-item {
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+    .scroll-blur-item.is-blurred {
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+    @media (max-width: 767px) {
+      .scroll-blur-item,
+      .scroll-blur-item.is-blurred {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    }
+    .floating-pill-nav {
+      background: rgba(18, 18, 18, 0.78);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid #2A2A2A;
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.85);
+    }
+    .case-card {
+      position: relative;
+    }
+    .case-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(120deg, #34D399, #38BDF8, #A78BFA, #FB7185, #34D399);
+      background-size: 300% 300%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 2;
+      animation: floating-border-colors 5s ease infinite;
+    }
+    .case-card:hover::before {
+      opacity: 1;
+    }
+    @keyframes floating-border-colors {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .cta-primary-glow,
+    [data-component-id="button-primary"] {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .cta-primary-glow::before,
+    [data-component-id="button-primary"]::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(120deg, #34D399, #38BDF8, #A78BFA, #FB7185, #34D399);
+      background-size: 300% 300%;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: -1;
+      animation: floating-border-colors 5s ease infinite;
+    }
+    .cta-primary-glow:hover::before,
+    [data-component-id="button-primary"]:hover::before {
+      opacity: 1;
+    }
+    .cta-primary-glow:hover,
+    [data-component-id="button-primary"]:hover {
+      color: #0A0A0A !important;
+    }
+    .site-dot-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .bg-ambient-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(130px);
+      opacity: 0.08;
+      will-change: transform;
+    }
+    .ambient-orb-emerald {
+      width: 440px;
+      height: 440px;
+      top: -120px;
+      left: -100px;
+      background: #34D399;
+      animation: orb-drift-a 18s ease-in-out infinite alternate;
+    }
+    .ambient-orb-sky {
+      width: 460px;
+      height: 460px;
+      top: 22%;
+      right: -140px;
+      background: #38BDF8;
+      animation: orb-drift-b 22s ease-in-out infinite alternate;
+    }
+    .ambient-orb-violet {
+      width: 440px;
+      height: 440px;
+      bottom: 14%;
+      left: -130px;
+      background: #A78BFA;
+      animation: orb-drift-b 24s ease-in-out infinite alternate-reverse;
+    }
+    .ambient-orb-rose {
+      width: 400px;
+      height: 400px;
+      bottom: -110px;
+      right: -80px;
+      background: #FB7185;
+      animation: orb-drift-a 20s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes orb-drift-a {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(30px, 24px) scale(1.06); }
+    }
+    @keyframes orb-drift-b {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(-28px, 22px) scale(1.05); }
+    }
+    .site-dot-spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      -webkit-mask-image: radial-gradient(280px circle at var(--cursor-x, -999px) var(--cursor-y, -999px), black 0%, transparent 100%);
+      mask-image: radial-gradient(280px circle at var(--cursor-x, -999px) var(--cursor-y, -999px), black 0%, transparent 100%);
+    }
+    .site-dot-spotlight.is-active {
+      opacity: 1;
+    }
+    .scroll-progress-colorful {
+      background: linear-gradient(90deg, #34D399, #38BDF8, #A78BFA, #FB7185, #34D399);
+      background-size: 300% 100%;
+      animation: floating-border-colors 5s ease infinite;
+    }
+    .floating-bottom-dock {
+      background: rgba(24, 24, 27, 0.88);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.85);
+    }
+    html.light-theme body,
+    html.light-theme .bg-surface,
+    html.light-theme .bg-surface-container-lowest {
+      background-color: #FAFAFA !important;
+      color: #09090B !important;
+    }
+    html.light-theme .bg-surface-container-low { background-color: #FFFFFF !important; }
+    html.light-theme .bg-surface-container { background-color: #F4F4F5 !important; }
+    html.light-theme .bg-surface-container-high { background-color: #E4E4E7 !important; }
+    html.light-theme .text-on-surface { color: #09090B !important; }
+    html.light-theme .text-on-surface-variant { color: #52525B !important; }
+    html.light-theme .border-outline-variant { border-color: #E4E4E7 !important; }
+    html.light-theme .bg-primary { background-color: #09090B !important; }
+    html.light-theme .text-on-primary { color: #FAFAFA !important; }
+    html.light-theme .hover\:bg-primary-container:hover { background-color: #27272A !important; }
+    html.light-theme .editorial-shell,
+    html.light-theme .rail-divider { border-color: #E4E4E7; }
+    html.light-theme .rail-divider::before,
+    html.light-theme .rail-divider::after { color: #A1A1AA; background-color: #FAFAFA; }
+    html.light-theme .floating-pill-nav,
+    html.light-theme .floating-bottom-dock {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: #E4E4E7;
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.14);
+    }
+    html.light-theme .site-dot-grid {
+      background-image: radial-gradient(rgba(9, 9, 11, 0.06) 1px, transparent 1px);
+    }
+    html.light-theme .site-dot-spotlight {
+      background-image: radial-gradient(rgba(9, 9, 11, 0.18) 1px, transparent 1px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-blur-item { opacity: 1; filter: none; transform: none; transition: none; }
+      .case-card::before { animation: none; }
+      .scroll-progress-colorful { animation: none; }
+      .site-dot-spotlight { display: none; }
+      .ambient-orb { animation: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Subtle Colorful Blurred Ambient Background Orbs -->
+  <div class="bg-ambient-orbs" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-emerald"></div>
+    <div class="ambient-orb ambient-orb-sky"></div>
+    <div class="ambient-orb ambient-orb-violet"></div>
+    <div class="ambient-orb ambient-orb-rose"></div>
+  </div>
+
+  <!-- Subtle Cursor-Following Background Dot Grid -->
+  <div class="site-dot-grid" aria-hidden="true"></div>
+  <div id="site-dot-spotlight" class="site-dot-spotlight" aria-hidden="true"></div>
+
+  <!-- Top Reading Progress Hairline -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 pointer-events-none">
+    <div id="scroll-progress" class="h-full scroll-progress-colorful transition-all duration-75" style="width: 0%"></div>
+  </div>
+
+  <!-- Floating Glassmorphic Pill Navigation -->
+  <header id="top-nav-header" class="fixed top-3 md:top-3.5 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none transition-all duration-300 ease-out">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <a href="index.html" class="pointer-events-auto floating-pill-nav h-9 px-3 md:h-10 md:px-3.5 rounded-full inline-flex items-center gap-2 font-mono text-mono-md text-on-surface hover:border-surface-bright transition shrink-0">
+        <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+        <span data-design-text-token="mono-md">KATE KHACHATUROVA</span>
+      </a>
+
+      <!-- Mobile-only top theme toggle -->
+      <button type="button" data-theme-toggle aria-label="Toggle light and dark theme" class="md:hidden pointer-events-auto floating-pill-nav w-9 h-9 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors shrink-0">
+        <span class="material-symbols-outlined text-[18px] theme-toggle-icon" aria-hidden="true">light_mode</span>
+      </button>
+
+      <!-- Desktop top nav pill -->
+      <nav aria-label="Portfolio navigation" class="hidden md:flex pointer-events-auto floating-bottom-dock rounded-full p-1.5 items-center gap-1 max-w-[calc(100vw-24px)] overflow-x-auto">
+        <a href="index.html" class="px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Home</a>
+        <a href="works.html" class="px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Works</a>
+        <a href="about.html" class="px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">About</a>
+        <a href="contact.html" aria-current="page" class="px-3.5 py-2 rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors whitespace-nowrap shrink-0">Contact</a>
+
+        <span class="w-px h-5 bg-outline-variant mx-1 shrink-0" aria-hidden="true"></span>
+
+        <button type="button" data-theme-toggle aria-label="Toggle light and dark theme" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[18px] theme-toggle-icon" aria-hidden="true">light_mode</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Central Framed Editorial Column with Vertical Side Rails -->
+  <div class="relative z-[1] flex-1 max-w-6xl w-full mx-auto px-3 sm:px-0">
+    <main class="editorial-shell w-full pt-20 md:pt-28 pb-24 md:pb-20">
+
+      <!-- ================================================================= -->
+      <!-- 01 / CONTACT HERO & AVAILABILITY                                  -->
+      <!-- ================================================================= -->
+      <section class="px-4 sm:px-10 pt-8 pb-12 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-8 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-mono text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-tertiary" aria-hidden="true"></span>
+              OPEN TO SENIOR ROLES · REMOTE EU / B2B
+            </span>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Let’s work together</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">Open to full-time Senior Product Designer roles, design systems leadership, and complex B2B, SaaS, or AI product teams.</p>
+          </div>
+
+          <div class="md:col-span-4">
+            <div class="rounded-lg border border-outline-variant bg-surface-container-low p-2.5">
+              <div class="relative h-64 md:h-60 w-full rounded-md border border-outline-variant bg-surface-container overflow-hidden">
+                <img src="photo_2026-10-07_12-20-37.jpg" onerror="this.onerror=null;this.src=&#39;../../uploads/photo_2026-10-07_12-20-37-d7e7d2.jpg&#39;;" alt="Kate Khachaturova portrait" class="w-full h-full object-cover object-[center_40%] block">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Hairline Availability Strip -->
+        <div class="rounded-lg border border-outline-variant bg-surface-container-low grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-outline-variant">
+          <div class="p-4 sm:p-5 space-y-1">
+            <span class="font-mono text-label-sm uppercase text-on-surface-variant block" data-design-text-token="label-sm">LOCATION</span>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ukraine (EET)</p>
+          </div>
+          <div class="p-4 sm:p-5 space-y-1">
+            <span class="font-mono text-label-sm uppercase text-on-surface-variant block" data-design-text-token="label-sm">ENGAGEMENT</span>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Full-time · B2B Contract</p>
+          </div>
+          <div class="p-4 sm:p-5 space-y-1">
+            <span class="font-mono text-label-sm uppercase text-on-surface-variant block" data-design-text-token="label-sm">RESPONSE TIME</span>
+            <p class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Within 24 hours</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 02 / DIRECT CHANNELS                                              -->
+      <!-- ================================================================= -->
+      <section id="contacts" class="rail-divider scroll-mt-16 px-4 sm:px-10 py-14 space-y-8">
+        <div class="space-y-1.5">
+          <span class="inline-block px-2.5 py-1 rounded-sm bg-surface-container-high font-mono text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">DIRECT CHANNELS</span>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Reach out directly</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <!-- Email + Quick Copy -->
+          <div class="case-card rounded-lg border border-outline-variant bg-surface-container-low p-5 flex items-center justify-between gap-3 transition-[background-color,border-color] duration-surface-enter ease-surface-enter hover:bg-surface-container hover:border-transparent">
+            <a href="mailto:kathlin.kh@gmail.com" class="min-w-0 flex-1">
+              <span class="font-mono text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">EMAIL</span>
+              <span class="font-body text-title-md text-on-surface block truncate" data-design-text-token="title-md">kathlin.kh@gmail.com</span>
+            </a>
+            <button type="button" id="copy-email-btn" data-email="kathlin.kh@gmail.com" class="relative z-10 px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors shrink-0 inline-flex items-center gap-1.5" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span>
+              <span id="copy-email-label">Copy</span>
+            </button>
+          </div>
+
+          <a href="https://www.linkedin.com/in/kateryna-khachaturova-b497341b9/" target="_blank" rel="noopener" class="case-card rounded-lg border border-outline-variant bg-surface-container-low p-5 flex items-center justify-between gap-gutter-md transition-[transform,background-color,border-color] duration-surface-enter ease-surface-enter hover:-translate-y-0.5 hover:bg-surface-container hover:border-transparent">
+            <div>
+              <span class="font-mono text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">LINKEDIN</span>
+              <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">in/kateryna-khachaturova</span>
+            </div>
+            <span class="font-mono text-label-sm text-on-surface" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="https://t.me/kathlinkh" target="_blank" rel="noopener" class="case-card rounded-lg border border-outline-variant bg-surface-container-low p-5 flex items-center justify-between gap-gutter-md transition-[transform,background-color,border-color] duration-surface-enter ease-surface-enter hover:-translate-y-0.5 hover:bg-surface-container hover:border-transparent">
+            <div>
+              <span class="font-mono text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">TELEGRAM</span>
+              <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">@kathlinkh</span>
+            </div>
+            <span class="font-mono text-label-sm text-on-surface" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="https://www.behance.net/kotee2348f3f" target="_blank" rel="noopener" class="case-card rounded-lg border border-outline-variant bg-surface-container-low p-5 flex items-center justify-between gap-gutter-md transition-[transform,background-color,border-color] duration-surface-enter ease-surface-enter hover:-translate-y-0.5 hover:bg-surface-container hover:border-transparent">
+            <div>
+              <span class="font-mono text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">BEHANCE</span>
+              <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">behance.net/kotee2348f3f</span>
+            </div>
+            <span class="font-mono text-label-sm text-on-surface" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Minimalist Footer inside Framed Column -->
+      <footer class="rail-divider px-4 sm:px-10 pt-8 pb-10 md:pb-20">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <span class="font-mono text-label-sm text-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">© 2026 KATERYNA KHACHATUROVA</span>
+          <nav aria-label="Footer links" class="flex flex-wrap items-center gap-6">
+            <a href="works.html" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">Works</a>
+            <a href="about.html" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">About</a>
+            <a href="contact.html" class="font-body text-label-lg text-on-surface hover:text-on-surface transition-colors" data-design-text-token="label-lg">Contact</a>
+            <a href="https://www.behance.net/kotee2348f3f" target="_blank" rel="noopener" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">Behance</a>
+            <a href="https://www.linkedin.com/in/kateryna-khachaturova-b497341b9/" target="_blank" rel="noopener" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">LinkedIn</a>
+            <a href="https://t.me/kathlinkh" target="_blank" rel="noopener" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">Telegram</a>
+          </nav>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Floating Bottom-Center Dock Navigation -->
+  <nav id="bottom-dock-nav" aria-label="Floating bottom navigation" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 floating-bottom-dock rounded-full p-1.5 flex items-center gap-1 opacity-100 translate-y-0 pointer-events-auto md:opacity-0 md:translate-y-6 md:pointer-events-none transition-all duration-300 ease-out max-w-[calc(100vw-24px)] overflow-x-auto">
+    <a href="index.html" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Home</a>
+    <a href="works.html" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Works</a>
+    <a href="about.html" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">About</a>
+    <a href="contact.html" aria-current="page" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors whitespace-nowrap shrink-0">Contact</a>
+
+    <span class="hidden md:inline-block w-px h-5 bg-outline-variant mx-1 shrink-0" aria-hidden="true"></span>
+
+    <button type="button" data-theme-toggle aria-label="Toggle light and dark theme" class="hidden md:inline-flex w-9 h-9 rounded-full items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors shrink-0">
+      <span class="material-symbols-outlined text-[18px] theme-toggle-icon" aria-hidden="true">light_mode</span>
+    </button>
+  </nav>
+
+  <script>
+    (function initScrollAndDock() {
+      const progressBar = document.getElementById('scroll-progress');
+      const topHeader = document.getElementById('top-nav-header');
+      const bottomDock = document.getElementById('bottom-dock-nav');
+
+      const updateScrollUI = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct + '%';
+
+        const isMobile = window.innerWidth < 768;
+        const isScrolled = scrollTop > 120;
+        if (topHeader && bottomDock) {
+          if (isMobile) {
+            topHeader.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            bottomDock.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none', 'md:opacity-0', 'md:translate-y-6', 'md:pointer-events-none');
+            bottomDock.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          } else if (isScrolled) {
+            topHeader.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+            bottomDock.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none', 'md:opacity-0', 'md:translate-y-6', 'md:pointer-events-none');
+            bottomDock.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          } else {
+            topHeader.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            bottomDock.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+            bottomDock.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto', 'md:opacity-0', 'md:translate-y-6', 'md:pointer-events-none');
+          }
+        }
+      };
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
+      updateScrollUI();
+    })();
+
+    (function initThemeSwitcher() {
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll('[data-theme-toggle]');
+      const icons = document.querySelectorAll('.theme-toggle-icon');
+
+      const applyTheme = (theme) => {
+        const isLight = theme === 'light';
+        root.classList.toggle('light-theme', isLight);
+        root.classList.toggle('dark', !isLight);
+        icons.forEach((icon) => {
+          icon.textContent = isLight ? 'dark_mode' : 'light_mode';
+        });
+      };
+
+      try {
+        const saved = localStorage.getItem('kate-portfolio-theme');
+        if (saved === 'light') {
+          applyTheme('light');
+        }
+      } catch (e) {}
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = root.classList.contains('light-theme') ? 'dark' : 'light';
+          try {
+            localStorage.setItem('kate-portfolio-theme', next);
+          } catch (e) {}
+          applyTheme(next);
+        });
+      });
+    })();
+
+    (function initContactInteractions() {
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyLabel = document.getElementById('copy-email-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', () => {
+          const email = copyBtn.getAttribute('data-email') || 'kathlin.kh@gmail.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(() => {});
+          }
+          copyLabel.textContent = 'Copied';
+          setTimeout(() => { copyLabel.textContent = 'Copy'; }, 2000);
+        });
+      }
+    })();
+
+    (function initCursorDotGrid() {
+      const spotlight = document.getElementById('site-dot-spotlight');
+      if (!spotlight) return;
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+
+      let targetX = -999;
+      let targetY = -999;
+      let currentX = -999;
+      let currentY = -999;
+      let rafId = null;
+
+      const animate = () => {
+        currentX += (targetX - currentX) * 0.16;
+        currentY += (targetY - currentY) * 0.16;
+        spotlight.style.setProperty('--cursor-x', currentX.toFixed(1) + 'px');
+        spotlight.style.setProperty('--cursor-y', currentY.toFixed(1) + 'px');
+
+        if (Math.abs(targetX - currentX) > 0.25 || Math.abs(targetY - currentY) > 0.25) {
+          rafId = requestAnimationFrame(animate);
+        } else {
+          rafId = null;
+        }
+      };
+
+      window.addEventListener('pointermove', (e) => {
+        if (currentX === -999) {
+          currentX = e.clientX;
+          currentY = e.clientY;
+        }
+        targetX = e.clientX;
+        targetY = e.clientY;
+        spotlight.classList.add('is-active');
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        spotlight.classList.remove('is-active');
+      });
+    })();
+  </script>
+
+</body></html>
