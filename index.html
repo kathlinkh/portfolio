@@ -392,7 +392,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="min-h-[1024px] flex flex-col bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
   <!-- Subtle Cursor-Following Background Dot Grid -->
   <div class="site-dot-grid" aria-hidden="true"></div>
-  <div id="site-dot-spotlight" class="site-dot-spotlight" aria-hidden="true"></div>
+  <div id="site-dot-spotlight" class="site-dot-spotlight" aria-hidden="true" style="--cursor-x: 777.7px; --cursor-y: 1664.3px;"></div>
 
   <!-- Progressive Frosted Dark Scroll Blur Masks -->
   <div class="viewport-blur-top" aria-hidden="true"></div>
@@ -404,7 +404,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- Floating Glassmorphic Pill Navigation (Top at rest on desktop; always visible with theme toggle on mobile) -->
-  <header id="top-nav-header" class="fixed top-3 md:top-3.5 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none transition-all duration-300 ease-out">
+  <header id="top-nav-header" class="fixed top-3 md:top-3.5 left-0 right-0 z-40 px-3 sm:px-6 transition-all duration-300 ease-out">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
       <a href="index.html" class="pointer-events-auto floating-pill-nav h-9 px-3 md:h-10 md:px-3.5 rounded-full inline-flex items-center gap-2 font-mono text-mono-md text-on-surface hover:border-surface-bright transition shrink-0">
         <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
@@ -451,7 +451,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
           </div>
 
-          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">Designing Complex Systems<br class="hidden md:inline"> with Speed &amp; <span class="block md:inline-block md:min-w-[9.5ch] min-h-[1.15em] align-bottom whitespace-nowrap"><span id="hero-dynamic-word">Clarity</span><span id="hero-caret" class="typing-caret" aria-hidden="true"></span></span></h1>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">Designing Complex Systems<br class="hidden md:inline"> with Speed &amp; <span class="block md:inline-block md:min-w-[9.5ch] min-h-[1.15em] align-bottom whitespace-nowrap"><span id="hero-dynamic-word">Impac</span><span id="hero-caret" class="typing-caret" aria-hidden="true"></span></span></h1>
 
           <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">Hi, I’m Kateryna Khachaturova, a Product Designer &amp; Design Engineer with 8+ years of working with complex B2B &amp; B2C SaaS, dashboards and mobile apps.</p>
 
@@ -704,9 +704,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 03 / CAPABILITIES — WHAT I BRING TO THE TABLE                     -->
       <!-- ================================================================= -->
       <section id="capabilities" class="rail-divider scroll-mt-16 px-4 sm:px-10 py-16 space-y-8">
-        <div class="space-y-3 max-w-2xl">
-          <h2 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">What I bring to the table</h2>
-          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">Eight years of turning complicated product puzzles into clean interfaces that actually make it to production.</p>
+        <div class="max-w-2xl">
+          <h2 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">How I help teams to create better products</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
@@ -720,8 +719,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <div class="space-y-2.5">
-              <h3 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Taming complex B2B &amp; SaaS workflows</h3>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">I turn multi-role dashboards, dense data tables, and tricky billing logic into straightforward flows—so your users don’t need a manual just to click “Save”.</p>
+              <h3 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Turning complex SaaS workflows into intuitive products</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">I turn multi-role dashboards, dense data tables, and tricky billing logic into straightforward flows.</p>
             </div>
           </article>
 
@@ -736,7 +735,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="space-y-2.5">
               <h3 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Scalable systems built for fast shipping</h3>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Instead of spending months drawing buttons from scratch, I adapt foundations like <span class="px-1.5 py-0.5 rounded-sm bg-surface-container-high font-mono text-label-sm text-on-surface">shadcn/ui</span> and Figma Variables so design and frontend ship in lockstep.</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Component-driven design systems with Figma Variables built to scale for years: less duplication, smoother handoffs, and fewer production surprises.</p>
             </div>
           </article>
 
@@ -751,7 +750,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="space-y-2.5">
               <h3 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Seamless handoff with engineering &amp; PMs</h3>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">I translate ambitious stakeholder ideas into clear specs, edge-case states, and developer-ready components—keeping sprint planning surprisingly drama-free.</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">I turn big stakeholder ideas into clear specs, edge-case states, and dev-ready components so sprint planning stays calm and drama-free.</p>
             </div>
           </article>
 
@@ -765,8 +764,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <div class="space-y-2.5">
-              <h3 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">End-to-end ownership &amp; team mentorship</h3>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">From early discovery and user flows to post-release polish, I take full responsibility for the product—and having taught web design, I love helping teams level up.</p>
+              <h3 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Full ownership &amp; mentoring the team</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">From early discovery and flows to post-release polish, I stick with the product through launch. Having taught web design, I also enjoy helping teammates grow.</p>
             </div>
           </article>
         </div>
@@ -850,8 +849,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="inline-block px-2.5 py-1 rounded-sm bg-surface-container-high font-mono text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">ABOUT</span>
 
               <div class="space-y-4 font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-                <p>I’ve spent 8+ years untangling complex products — from mobile apps to B2B platforms and CRMs in Healthcare, Aerospace, MarTech, and beyond.</p>
-                <p>What I enjoy most is owning the arc: listening to users, building systems that scale, and iterating with teams until the interface feels effortless.</p>
+                <p>8+ years of product design across landing pages, mobile apps, CRMs, and SaaS platforms in education, finance, healthcare, and aerospace.</p>
+                <p>What I enjoy most is turning business goals and real user needs into one cohesive system.</p>
               </div>
 
               <div class="flex flex-wrap gap-gutter-xs">
@@ -987,7 +986,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- Floating Bottom-Center Dock Navigation (always visible on mobile; appears on scroll on desktop) -->
-  <nav id="bottom-dock-nav" aria-label="Floating bottom navigation" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 floating-bottom-dock rounded-full p-1.5 flex items-center gap-1 opacity-100 translate-y-0 pointer-events-auto md:opacity-0 md:translate-y-6 md:pointer-events-none transition-all duration-300 ease-out max-w-[calc(100vw-24px)] overflow-x-auto">
+  <nav id="bottom-dock-nav" aria-label="Floating bottom navigation" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 floating-bottom-dock rounded-full p-1.5 flex items-center gap-1 md:opacity-0 md:translate-y-6 md:pointer-events-none transition-all duration-300 ease-out max-w-[calc(100vw-24px)] overflow-x-auto opacity-0 translate-y-6 pointer-events-none">
     <a href="index.html" aria-current="page" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors whitespace-nowrap shrink-0">Home</a>
     <a href="../case-connexus/ConnexusCaseStudy.html" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Works</a>
     <a href="about.html" class="dock-nav-link px-3.5 py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0">About</a>
