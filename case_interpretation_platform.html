@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interpretation Platform — Product Design Case Study | Kate Khachaturova</title>
+  <title>Interpretation Platform | Product Design Case Study | Kate Khachaturova</title>
   <meta name="description" content="Product Design Case Study: Connecting hospitals, government teams, and organizations with qualified interpreters in seconds across 300+ languages on web, tablet, and mobile.">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -390,6 +390,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .group:hover .process-dash-line { animation: none; }
       .ai-wave-bar, .ai-arc-flow, .ai-arc-flow-reverse, .ai-node-pulse { animation: none; }
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-[1024px] flex flex-col bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -494,6 +496,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- ================================================================= -->
+      <!-- SECTION ANCHOR NAVIGATION                                         -->
+      <!-- ================================================================= -->
+      <nav aria-label="Case study sections" class="rail-divider px-4 sm:px-10 py-4">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <span class="font-mono text-label-sm uppercase text-on-surface-variant shrink-0 pr-2" data-design-text-token="label-sm">JUMP TO</span>
+          <a href="#my-role" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low font-mono text-label-sm text-on-surface-variant hover:text-on-surface hover:border-on-surface-variant transition-colors whitespace-nowrap shrink-0" data-design-text-token="label-sm">Role</a>
+          <a href="#context" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low font-mono text-label-sm text-on-surface-variant hover:text-on-surface hover:border-on-surface-variant transition-colors whitespace-nowrap shrink-0" data-design-text-token="label-sm">Problem</a>
+          <a href="#process" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low font-mono text-label-sm text-on-surface-variant hover:text-on-surface hover:border-on-surface-variant transition-colors whitespace-nowrap shrink-0" data-design-text-token="label-sm">Process</a>
+          <a href="#architecture" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low font-mono text-label-sm text-on-surface-variant hover:text-on-surface hover:border-on-surface-variant transition-colors whitespace-nowrap shrink-0" data-design-text-token="label-sm">Architecture</a>
+          <a href="#screens" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low font-mono text-label-sm text-on-surface-variant hover:text-on-surface hover:border-on-surface-variant transition-colors whitespace-nowrap shrink-0" data-design-text-token="label-sm">Workflows</a>
+          <a href="#outcomes" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low font-mono text-label-sm text-on-surface-variant hover:text-on-surface hover:border-on-surface-variant transition-colors whitespace-nowrap shrink-0" data-design-text-token="label-sm">Outcomes</a>
+        </div>
+      </nav>
+
+      <!-- ================================================================= -->
       <!-- MY ROLE                                                           -->
       <!-- ================================================================= -->
       <section id="my-role" class="rail-divider scroll-mt-16 px-4 sm:px-10 py-14">
@@ -504,7 +521,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="lg:col-span-8">
-            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">I interviewed users of competing platforms to learn what frustrated them most, then translated those findings into a structured information architecture and intuitive user flows. To speed up engineering handoff, I adapted <span class="px-1.5 py-0.5 rounded-sm bg-surface-container-high font-mono text-label-sm text-on-surface">shadcn/ui</span> into a custom design system tailored to our workflows.</p>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">I led end-to-end product design across web, tablet, and mobile, partnering with clinical operations, customer success, and engineering from early discovery through component handoff.</p>
           </div>
         </div>
       </section>
@@ -656,107 +673,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- ================================================================= -->
-      <!-- PROCESS & CONTRIBUTION — OPTION 2 (HORIZONTAL TIMELINE)           -->
-      <!-- ================================================================= -->
-      <section id="process-option-2" class="rail-divider scroll-mt-16 px-4 sm:px-10 py-16 space-y-8">
-        <div class="space-y-3 max-w-2xl">
-          <span class="inline-block px-2.5 py-1 rounded-sm bg-surface-container-high font-mono text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">PROCESS &amp; CONTRIBUTION · OPTION 2</span>
-          <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance" data-design-text-token="display-md">From insight to impact.</h2>
-          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Explore how research, role-based workflows, reusable systems, and user feedback shaped the product.</p>
-        </div>
-
-        <div class="arch-grid rounded-lg border border-outline-variant p-5 sm:p-8">
-          <div class="relative">
-            <!-- Horizontal Dashed Track on Desktop -->
-            <div class="hidden lg:block absolute top-5 left-5 right-5 border-t-2 border-dashed border-outline-variant pointer-events-none" aria-hidden="true"></div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-5 relative z-10">
-              <!-- 01 Discovery -->
-              <article class="group scroll-blur-item flex flex-col gap-4">
-                <div class="flex items-center gap-3">
-                  <span class="w-10 h-10 rounded-full bg-tertiary-container border border-tertiary text-on-tertiary-container font-mono text-label-sm font-semibold tabular-nums inline-flex items-center justify-center shrink-0 transition-[transform,background-color,color] duration-state-change group-hover:scale-110 group-hover:bg-tertiary group-hover:text-on-tertiary" data-design-text-token="label-sm">01</span>
-                  <div class="lg:hidden flex-1 border-t-2 border-dashed border-outline-variant" aria-hidden="true"></div>
-                </div>
-                <div class="space-y-1.5">
-                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Discovery</h3>
-                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Interviewed users of competing platforms to uncover daily workarounds, scheduling friction, and compliance pain points.</p>
-                </div>
-              </article>
-
-              <!-- 02 UX & workflows -->
-              <article class="group scroll-blur-item flex flex-col gap-4">
-                <div class="flex items-center gap-3">
-                  <span class="w-10 h-10 rounded-full bg-tertiary-container border border-tertiary text-on-tertiary-container font-mono text-label-sm font-semibold tabular-nums inline-flex items-center justify-center shrink-0 transition-[transform,background-color,color] duration-state-change group-hover:scale-110 group-hover:bg-tertiary group-hover:text-on-tertiary" data-design-text-token="label-sm">02</span>
-                  <div class="lg:hidden flex-1 border-t-2 border-dashed border-outline-variant" aria-hidden="true"></div>
-                </div>
-                <div class="space-y-1.5">
-                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">UX &amp; workflows</h3>
-                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Structured the information architecture and mapped connected flows for on-demand calls, scheduled appointments, and admin roles.</p>
-                </div>
-              </article>
-
-              <!-- 03 Design system -->
-              <article class="group scroll-blur-item flex flex-col gap-4">
-                <div class="flex items-center gap-3">
-                  <span class="w-10 h-10 rounded-full bg-tertiary-container border border-tertiary text-on-tertiary-container font-mono text-label-sm font-semibold tabular-nums inline-flex items-center justify-center shrink-0 transition-[transform,background-color,color] duration-state-change group-hover:scale-110 group-hover:bg-tertiary group-hover:text-on-tertiary" data-design-text-token="label-sm">03</span>
-                  <div class="lg:hidden flex-1 border-t-2 border-dashed border-outline-variant" aria-hidden="true"></div>
-                </div>
-                <div class="space-y-1.5">
-                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Design system</h3>
-                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Adapted shadcn/ui into a customized component library with shared tokens, states, and responsive patterns to speed up development.</p>
-                </div>
-              </article>
-
-              <!-- 04 Prototype & handoff -->
-              <article class="group scroll-blur-item flex flex-col gap-4">
-                <div class="flex items-center gap-3">
-                  <span class="w-10 h-10 rounded-full bg-tertiary-container border border-tertiary text-on-tertiary-container font-mono text-label-sm font-semibold tabular-nums inline-flex items-center justify-center shrink-0 transition-[transform,background-color,color] duration-state-change group-hover:scale-110 group-hover:bg-tertiary group-hover:text-on-tertiary" data-design-text-token="label-sm">04</span>
-                  <div class="lg:hidden flex-1 border-t-2 border-dashed border-outline-variant" aria-hidden="true"></div>
-                </div>
-                <div class="space-y-1.5">
-                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Prototype &amp; handoff</h3>
-                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Built interactive Figma prototypes covering core journeys and edge cases, aligning closely with engineering before build.</p>
-                </div>
-              </article>
-
-              <!-- 05 Testing & iteration -->
-              <article class="group scroll-blur-item flex flex-col gap-4">
-                <div class="flex items-center gap-3">
-                  <span class="w-10 h-10 rounded-full bg-tertiary-container border border-tertiary text-on-tertiary-container font-mono text-label-sm font-semibold tabular-nums inline-flex items-center justify-center shrink-0 transition-[transform,background-color,color] duration-state-change group-hover:scale-110 group-hover:bg-tertiary group-hover:text-on-tertiary" data-design-text-token="label-sm">05</span>
-                  <div class="lg:hidden flex-1 border-t-2 border-dashed border-outline-variant" aria-hidden="true"></div>
-                </div>
-                <div class="space-y-1.5">
-                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Testing &amp; iteration</h3>
-                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Reviewed live workflows with users and stakeholders to tighten navigation, queue visibility, and audit-log clarity.</p>
-                </div>
-              </article>
-
-              <!-- 06 Product experience -->
-              <article class="group scroll-blur-item flex flex-col gap-4">
-                <div class="flex items-center gap-3">
-                  <span class="w-10 h-10 rounded-full bg-tertiary-container border border-tertiary text-on-tertiary-container font-mono text-label-sm font-semibold tabular-nums inline-flex items-center justify-center shrink-0 transition-[transform,background-color,color] duration-state-change group-hover:scale-110 group-hover:bg-tertiary group-hover:text-on-tertiary" data-design-text-token="label-sm">06</span>
-                  <div class="lg:hidden flex-1 border-t-2 border-dashed border-outline-variant" aria-hidden="true"></div>
-                </div>
-                <div class="space-y-1.5">
-                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Product experience</h3>
-                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Delivered one unified interface for phone, video, on-site, and AI interpretation across web, tablet, and mobile.</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================= -->
       <!-- PLATFORM ARCHITECTURE & CORE FLOWS                                -->
       <!-- ================================================================= -->
-      <section id="architecture" class="rail-divider scroll-mt-16 px-4 sm:px-10 py-16 space-y-8">
+      <section id="architecture" class="rail-divider scroll-mt-16 px-4 sm:px-10 py-14 sm:py-16 space-y-8">
         <div class="space-y-3 max-w-2xl">
           <span class="inline-block px-2.5 py-1 rounded-sm bg-surface-container-high font-mono text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">SOLUTION ARCHITECTURE</span>
           <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance" data-design-text-token="display-md">One command layer for every interpreted conversation</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 md:gap-gutter-lg items-stretch">
           <article class="case-card scroll-blur-item rounded-lg border border-outline-variant bg-surface-container-low p-6 flex flex-col justify-between gap-8">
             <div class="flex items-center justify-between gap-2">
               <span class="w-9 h-9 rounded-sm bg-surface-container-high inline-flex items-center justify-center text-on-surface-variant" aria-hidden="true">
@@ -766,7 +691,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="space-y-2">
               <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">On-demand &amp; scheduled access</h3>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Sub-3-click routing across OPI, VRI, and Onsite in 300+ languages—filtered by certification, specialty, and gender preference with live queue wait estimates.</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Sub-3-click routing across OPI, VRI, and Onsite in 300+ languages, filtered by certification, specialty, and gender preference with live queue wait estimates.</p>
             </div>
           </article>
 
@@ -824,15 +749,66 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="lg:col-span-7 lg:sticky lg:top-24">
-            <div class="arch-grid rounded-lg border border-outline-variant min-h-[300px] sm:min-h-[420px] flex flex-col items-center justify-center gap-2 p-6 text-center">
-              <span class="material-symbols-outlined text-on-surface-variant text-[28px]" aria-hidden="true">calendar_month</span>
-              <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">[ MEDIA SLOT · SCHEDULING FLOW SCREENSHOT / VIDEO ]</span>
+            <!-- Anonymized UI Fragment: Appointment Booking Flow -->
+            <div class="rounded-lg border border-outline-variant bg-surface-container-low p-4 sm:p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                <span class="font-mono text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">NEW APPOINTMENT</span>
+                <div class="flex items-center gap-1.5 font-mono text-label-sm text-on-surface-variant">
+                  <span class="px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary">1. Details</span>
+                  <span aria-hidden="true">→</span>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high">2. Schedule</span>
+                  <span aria-hidden="true">→</span>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high">3. Invite</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="rounded-md border border-outline-variant bg-surface-container/60 p-3 space-y-1">
+                  <span class="font-mono text-label-sm uppercase text-on-surface-variant block">LANGUAGE PAIR</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-on-surface">English ↔ Spanish</span>
+                    <span class="font-mono text-label-sm text-tertiary">300+</span>
+                  </div>
+                </div>
+                <div class="rounded-md border border-outline-variant bg-surface-container/60 p-3 space-y-1">
+                  <span class="font-mono text-label-sm uppercase text-on-surface-variant block">SERVICE CATEGORY</span>
+                  <span class="font-title text-title-md text-on-surface block">Medical · Certified</span>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <span class="font-mono text-label-sm uppercase text-on-surface-variant block">MODALITY</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="rounded-md border border-tertiary bg-tertiary/10 px-3 py-2 text-center font-mono text-label-sm text-on-surface">Video (VRI)</div>
+                  <div class="rounded-md border border-outline-variant bg-surface-container/40 px-3 py-2 text-center font-mono text-label-sm text-on-surface-variant">On-Site</div>
+                  <div class="rounded-md border border-outline-variant bg-surface-container/40 px-3 py-2 text-center font-mono text-label-sm text-on-surface-variant">Phone (OPI)</div>
+                </div>
+              </div>
+
+              <div class="rounded-md border border-outline-variant bg-surface-container/60 p-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <span class="font-mono text-label-sm uppercase text-on-surface-variant block">DATE &amp; TIMEZONE</span>
+                  <span class="font-title text-title-md text-on-surface">Thu, Oct 15 · 10:30 AM EDT (Local confirmed)</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary/15 font-mono text-label-sm text-tertiary">
+                  <span class="w-1.5 h-1.5 rounded-full bg-tertiary" aria-hidden="true"></span>
+                  14 interpreters match
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container font-mono text-label-sm text-on-surface-variant">+ Care Coordinator</span>
+                  <span class="px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container font-mono text-label-sm text-on-surface-variant">Prep note attached</span>
+                </div>
+                <span class="px-4 py-2 rounded-full bg-primary text-on-primary font-mono text-label-sm font-semibold">Submit Request</span>
+              </div>
             </div>
           </div>
         </article>
 
         <!-- Block 2: Instant On-Demand (Sticky Media Left, Text Right) -->
-        <article class="rail-divider scroll-blur-item px-4 sm:px-10 py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <article class="rail-divider scroll-blur-item px-4 sm:px-10 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-lg items-start">
           <div class="lg:col-span-5 lg:order-2 space-y-6">
             <div class="space-y-3">
               <span class="inline-block px-2.5 py-1 rounded-sm bg-surface-container-high font-mono text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">ON-DEMAND DISPATCH</span>
@@ -853,9 +829,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="lg:col-span-7 lg:order-1 lg:sticky lg:top-24 space-y-4">
-            <div class="arch-grid rounded-lg border border-outline-variant min-h-[260px] sm:min-h-[320px] flex flex-col items-center justify-center gap-2 p-6 text-center">
-              <span class="material-symbols-outlined text-on-surface-variant text-[28px]" aria-hidden="true">video_call</span>
-              <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">[ MEDIA SLOT · ON-DEMAND PANEL SCREENSHOT / VIDEO ]</span>
+            <!-- Anonymized UI Fragment: On-Demand Dispatch Panel -->
+            <div class="rounded-lg border border-outline-variant bg-surface-container-low p-4 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                <span class="font-mono text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">QUICK CONNECT · 3 CLICKS</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-tertiary/15 font-mono text-label-sm text-tertiary">Human + AI Routing</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="rounded-md border border-outline-variant bg-surface-container/50 p-3 space-y-1">
+                  <span class="font-mono text-label-sm uppercase text-on-surface-variant block">1. LANGUAGE</span>
+                  <span class="font-title text-title-md text-on-surface block">English → Arabic</span>
+                </div>
+                <div class="rounded-md border border-tertiary bg-tertiary/10 p-3 space-y-1">
+                  <span class="font-mono text-label-sm uppercase text-tertiary block">2. MODALITY</span>
+                  <span class="font-title text-title-md text-on-surface block">Video Remote</span>
+                </div>
+                <div class="rounded-md border border-outline-variant bg-surface-container/50 p-3 space-y-1">
+                  <span class="font-mono text-label-sm uppercase text-on-surface-variant block">3. CALL TYPE</span>
+                  <span class="font-title text-title-md text-on-surface block">Clinical Intake</span>
+                </div>
+              </div>
+
+              <div class="rounded-md border border-outline-variant bg-surface-container/60 p-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <span class="font-mono text-label-sm uppercase text-on-surface-variant block">LIVE QUEUE STATUS</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums">Position #2 · Est. wait 14 sec</span>
+                </div>
+                <span class="px-4 py-2 rounded-full bg-primary text-on-primary font-mono text-label-sm font-semibold">Connect Now</span>
+              </div>
             </div>
 
             <!-- Animated Speech-to-Speech AI Loop Diagram -->
@@ -938,15 +940,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="lg:col-span-7 lg:sticky lg:top-24">
-            <div class="arch-grid rounded-lg border border-outline-variant min-h-[300px] sm:min-h-[420px] flex flex-col items-center justify-center gap-2 p-6 text-center">
-              <span class="material-symbols-outlined text-on-surface-variant text-[28px]" aria-hidden="true">fact_check</span>
-              <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">[ MEDIA SLOT · CALL LOGS &amp; ATTESTATION SCREENSHOT / VIDEO ]</span>
+            <!-- Anonymized UI Fragment: Compliance Logs & Attestation Drawer -->
+            <div class="rounded-lg border border-outline-variant bg-surface-container-low p-4 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-high font-mono text-label-sm text-on-surface">Call Logs</span>
+                  <span class="px-2.5 py-1 rounded-full border border-outline-variant font-mono text-label-sm text-on-surface-variant">Scheduled</span>
+                  <span class="px-2.5 py-1 rounded-full border border-outline-variant font-mono text-label-sm text-on-surface-variant">Last 30d</span>
+                </div>
+                <span class="px-3 py-1 rounded-full border border-outline-variant bg-surface-container font-mono text-label-sm text-on-surface">Export CSV</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <div class="min-w-[420px] space-y-1.5 font-mono text-label-sm">
+                  <div class="grid grid-cols-5 gap-2 px-3 py-1.5 text-on-surface-variant uppercase">
+                    <span>Date</span>
+                    <span>Language</span>
+                    <span>Channel</span>
+                    <span>Duration</span>
+                    <span>Record</span>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2 px-3 py-2.5 rounded-md border border-tertiary/60 bg-tertiary/10 text-on-surface items-center">
+                    <span class="tabular-nums">Oct 14 · 09:12</span>
+                    <span>ES ↔ EN</span>
+                    <span>VRI</span>
+                    <span class="tabular-nums">18m 42s</span>
+                    <span class="text-tertiary">Attested</span>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2 px-3 py-2.5 rounded-md border border-outline-variant bg-surface-container/40 text-on-surface-variant items-center">
+                    <span class="tabular-nums">Oct 14 · 08:40</span>
+                    <span>ZH ↔ EN</span>
+                    <span>OPI</span>
+                    <span class="tabular-nums">11m 05s</span>
+                    <span>Attested</span>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2 px-3 py-2.5 rounded-md border border-outline-variant bg-surface-container/40 text-on-surface-variant items-center">
+                    <span class="tabular-nums">Oct 13 · 16:15</span>
+                    <span>ASL ↔ EN</span>
+                    <span>On-Site</span>
+                    <span class="tabular-nums">45m 00s</span>
+                    <span>Attested</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-md border border-outline-variant bg-surface-container/70 p-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <span class="font-mono text-label-sm uppercase text-tertiary block">SLIDE-OVER DETAIL · #LOG-8492</span>
+                  <span class="font-body text-body-md text-on-surface-variant">Interpreter ID #INT-409 · HIPAA Attestation Verified · Dept: Emergency</span>
+                </div>
+                <span class="font-mono text-label-sm text-on-surface tabular-nums">$28.50</span>
+              </div>
             </div>
           </div>
         </article>
 
         <!-- Block 4: Operations Dashboard (Sticky Media Left, Text Right) -->
-        <article class="rail-divider scroll-blur-item px-4 sm:px-10 py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <article class="rail-divider scroll-blur-item px-4 sm:px-10 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-lg items-start">
           <div class="lg:col-span-5 lg:order-2 space-y-6">
             <div class="space-y-3">
               <span class="inline-block px-2.5 py-1 rounded-sm bg-surface-container-high font-mono text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">OPERATIONS &amp; CAPACITY</span>
@@ -967,15 +1017,75 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="lg:col-span-7 lg:order-1 lg:sticky lg:top-24">
-            <div class="arch-grid rounded-lg border border-outline-variant min-h-[300px] sm:min-h-[420px] flex flex-col items-center justify-center gap-2 p-6 text-center">
-              <span class="material-symbols-outlined text-on-surface-variant text-[28px]" aria-hidden="true">analytics</span>
-              <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">[ MEDIA SLOT · OPERATIONS DASHBOARD &amp; HEATMAP SCREENSHOT / VIDEO ]</span>
+            <!-- Anonymized UI Fragment: Operations Dashboard & 15-min Capacity Heatmap -->
+            <div class="rounded-lg border border-outline-variant bg-surface-container-low p-4 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                <span class="font-mono text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">CAPACITY &amp; VOLUME</span>
+                <div class="inline-flex rounded-full border border-outline-variant bg-surface-container p-0.5 font-mono text-label-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary">Day</span>
+                  <span class="px-2.5 py-0.5 text-on-surface-variant">Week</span>
+                  <span class="px-2.5 py-0.5 text-on-surface-variant">Month</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="rounded-md border border-outline-variant bg-surface-container/50 p-3">
+                  <span class="font-mono text-label-sm text-on-surface-variant block">SESSIONS</span>
+                  <span class="font-display text-title-lg text-on-surface tabular-nums">2,410</span>
+                </div>
+                <div class="rounded-md border border-outline-variant bg-surface-container/50 p-3">
+                  <span class="font-mono text-label-sm text-on-surface-variant block">AVG LENGTH</span>
+                  <span class="font-display text-title-lg text-on-surface tabular-nums">14m 20s</span>
+                </div>
+                <div class="rounded-md border border-outline-variant bg-surface-container/50 p-3">
+                  <span class="font-mono text-label-sm text-on-surface-variant block">AVG WAIT</span>
+                  <span class="font-display text-title-lg text-tertiary tabular-nums">14s</span>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between font-mono text-label-sm text-on-surface-variant">
+                  <span>CHANNEL MIX</span>
+                  <span>OPI 52% · VRI 31% · AI 12% · ON-SITE 5%</span>
+                </div>
+                <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-surface-container">
+                  <div class="h-full bg-tertiary" style="width: 52%"></div>
+                  <div class="h-full bg-sky-400" style="width: 31%"></div>
+                  <div class="h-full bg-violet-400" style="width: 12%"></div>
+                  <div class="h-full bg-rose-400" style="width: 5%"></div>
+                </div>
+              </div>
+
+              <div class="rounded-md border border-outline-variant bg-surface-container/50 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm uppercase text-on-surface-variant">15-MIN CAPACITY HEATMAP (08:00–12:00)</span>
+                  <span class="font-mono text-label-sm text-rose-400">10:15 Shortage Risk</span>
+                </div>
+                <div class="grid grid-cols-8 gap-1.5" aria-hidden="true">
+                  <div class="h-5 rounded-sm bg-tertiary/25"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/40"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/55"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/75"></div>
+                  <div class="h-5 rounded-sm bg-rose-400/80"></div>
+                  <div class="h-5 rounded-sm bg-rose-400/60"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/55"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/35"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/20"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/35"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/65"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/80"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/70"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/45"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/30"></div>
+                  <div class="h-5 rounded-sm bg-tertiary/20"></div>
+                </div>
+              </div>
             </div>
           </div>
         </article>
 
         <!-- Block 5: Role-Based Administration (Text Left, Sticky Media Right) -->
-        <article class="rail-divider scroll-blur-item px-4 sm:px-10 py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <article class="rail-divider scroll-blur-item px-4 sm:px-10 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-lg items-start">
           <div class="lg:col-span-5 space-y-6">
             <div class="space-y-3">
               <span class="inline-block px-2.5 py-1 rounded-sm bg-surface-container-high font-mono text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">ADMINISTRATION &amp; BILLING</span>
@@ -996,9 +1106,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="lg:col-span-7 lg:sticky lg:top-24">
-            <div class="arch-grid rounded-lg border border-outline-variant min-h-[300px] sm:min-h-[420px] flex flex-col items-center justify-center gap-2 p-6 text-center">
-              <span class="material-symbols-outlined text-on-surface-variant text-[28px]" aria-hidden="true">admin_panel_settings</span>
-              <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">[ MEDIA SLOT · PERMISSIONS &amp; COST ATTRIBUTION SCREENSHOT / VIDEO ]</span>
+            <!-- Anonymized UI Fragment: Scoped Permissions & Cost Attribution -->
+            <div class="rounded-lg border border-outline-variant bg-surface-container-low p-4 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                <span class="font-mono text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">SCOPED ACCESS &amp; BILLING</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-tertiary/15 font-mono text-label-sm text-tertiary">Multi-Department</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="rounded-md border border-outline-variant bg-surface-container/50 p-3.5 space-y-2.5">
+                  <span class="font-mono text-label-sm uppercase text-on-surface-variant block">DEPARTMENT ROLES</span>
+                  <div class="space-y-2 font-mono text-label-sm">
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-sm bg-surface-container-high text-on-surface">
+                      <span>Emergency Dept</span>
+                      <span class="text-tertiary">Dept Admin</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-sm border border-outline-variant text-on-surface-variant">
+                      <span>Outpatient Clinics</span>
+                      <span>Requestor</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-sm border border-outline-variant text-on-surface-variant">
+                      <span>Finance &amp; Audit</span>
+                      <span>Billing View</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rounded-md border border-outline-variant bg-surface-container/50 p-3.5 space-y-2.5">
+                  <span class="font-mono text-label-sm uppercase text-on-surface-variant block">INVOICE ATTRIBUTION</span>
+                  <div class="space-y-2 font-mono text-label-sm">
+                    <div class="flex items-center justify-between gap-2 text-on-surface">
+                      <span>#INV-ED-10 (1,420m)</span>
+                      <span class="tabular-nums">$2,130.00</span>
+                    </div>
+                    <div class="border-t border-outline-variant pt-2 space-y-1.5 text-on-surface-variant">
+                      <div class="flex items-center justify-between gap-2">
+                        <span>↳ #LOG-8492 · 18m 42s</span>
+                        <span class="tabular-nums">$28.50</span>
+                      </div>
+                      <div class="flex items-center justify-between gap-2">
+                        <span>↳ #LOG-8489 · 11m 05s</span>
+                        <span class="tabular-nums">$16.75</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -1007,13 +1160,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- ================================================================= -->
       <!-- OUTCOMES & REFLECTION                                             -->
       <!-- ================================================================= -->
-      <section id="outcomes" class="rail-divider scroll-mt-16 px-4 sm:px-10 py-16 space-y-8">
+      <section id="outcomes" class="rail-divider scroll-mt-16 px-4 sm:px-10 py-14 sm:py-16 space-y-8">
         <div class="space-y-3 max-w-2xl">
           <span class="inline-block px-2.5 py-1 rounded-sm bg-surface-container-high font-mono text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">OUTCOMES &amp; IMPACT</span>
           <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance" data-design-text-token="display-md">Unified operations across every channel</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-gutter-md">
           <article class="case-card scroll-blur-item rounded-lg border border-outline-variant bg-surface-container-low p-6 space-y-2">
             <span class="font-display text-display-md-mobile md:text-display-md text-on-surface tabular-nums block" data-design-text-token="display-md">300+</span>
             <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Languages in one SLA</h3>
@@ -1027,9 +1180,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </article>
 
           <article class="case-card scroll-blur-item rounded-lg border border-outline-variant bg-surface-container-low p-6 space-y-2">
-            <span class="font-display text-display-md-mobile md:text-display-md text-on-surface tabular-nums block" data-design-text-token="display-md">100%</span>
-            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Audit-ready call records</h3>
-            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Automatic attestation and per-call cost reconciliation built directly into every interpreted encounter.</p>
+            <span class="font-display text-display-md-mobile md:text-display-md text-on-surface block" data-design-text-token="display-md">Audit-ready</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">End-to-end record traceability</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Automatic attestation, interpreter credentials, and per-minute cost attribution built into every session.</p>
           </article>
         </div>
       </section>
